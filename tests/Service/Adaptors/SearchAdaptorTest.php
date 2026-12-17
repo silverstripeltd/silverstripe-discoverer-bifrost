@@ -97,7 +97,7 @@ class SearchAdaptorTest extends SapphireTest
 
         Injector::inst()->registerService($client, Client::class . '.searchClient');
         // Add our quiet logger, so that our API calls don't create any noise in our test report
-        Injector::inst()->registerService(new QuietLogger(), LoggerInterface::class . '.errorhandler');
+        Injector::inst()->registerService(new QuietLogger(), LoggerInterface::class);
     }
 
     private function getResponseWithRecords(int $numRecords = 1): stdClass

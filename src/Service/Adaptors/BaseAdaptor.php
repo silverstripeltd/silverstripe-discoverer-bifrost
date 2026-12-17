@@ -19,7 +19,7 @@ abstract class BaseAdaptor
 
     private static array $dependencies = [
         'client' => '%$' . Client::class . '.searchClient',
-        'logger' => '%$' . LoggerInterface::class . '.errorhandler',
+        'logger' => '%$' . LoggerInterface::class,
     ];
 
     public function setClient(?Client $client): void

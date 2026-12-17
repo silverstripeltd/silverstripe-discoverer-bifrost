@@ -24,8 +24,7 @@ class ProcessAnalyticsAdaptor extends BaseAdaptor implements ProcessAnalyticsAda
             // Better safe than sorry, but these should be set if Analytics are enabled. If they aren't there (for
             // whatever reason), then silently log
             if (!$indexName || !$requestId || !$documentId) {
-                // Log the error without breaking the page ("warning" is the highest level we can log without changing
-                // the response code)
+                // Log the error without breaking the page
                 $this->getLogger()->warning(
                     'Analytics data is missing required fields',
                     [
@@ -44,8 +43,7 @@ class ProcessAnalyticsAdaptor extends BaseAdaptor implements ProcessAnalyticsAda
             $statusCode = $response->getStatusCode();
 
             if ($statusCode >= 500) {
-                // Log the error without breaking the page ("warning" is the highest level we can log without changing
-                // the response code)
+                // Log the error without breaking the page
                 $this->getLogger()->warning(
                     sprintf('Analytics click request failed with status %d', $statusCode),
                     [
@@ -54,8 +52,7 @@ class ProcessAnalyticsAdaptor extends BaseAdaptor implements ProcessAnalyticsAda
                 );
             }
         } catch (Throwable $e) {
-            // Log the error without breaking the page ("warning" is the highest level we can log without changing
-            // the response code)
+            // Log the error without breaking the page
             $this->getLogger()->warning($e->getMessage(), ['exception' => $e]);
         }
     }

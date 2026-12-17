@@ -36,8 +36,7 @@ class QuerySuggestionAdaptor extends BaseAdaptor implements QuerySuggestionAdapt
             }
 
             if ($statusCode >= 500) {
-                // Log the error without breaking the page ("warning" is the highest level we can log without changing
-                // the client response code)
+                // Log the error without breaking the page
                 $this->getLogger()->warning(
                     sprintf('Query suggestion request failed with status %d', $statusCode),
                     [
@@ -48,8 +47,7 @@ class QuerySuggestionAdaptor extends BaseAdaptor implements QuerySuggestionAdapt
 
             return $suggestions;
         } catch (Throwable $e) {
-            // Log the error without breaking the page ("warning" is the highest level we can log without changing the
-            // client response code)
+            // Log the error without breaking the page
             $this->getLogger()->warning($e->getMessage(), ['exception' => $e]);
 
             return Suggestions::create(500);
